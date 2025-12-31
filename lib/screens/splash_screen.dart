@@ -1,5 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/cupit/news_list_cupit.dart';
+import 'package:news_app/screens/news_list_screen.dart';
 import 'package:news_app/screens/news_list_screen_cupit.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,7 +32,11 @@ class _SplashScreenState extends State<SplashScreen>
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 500),
-          pageBuilder: (_, __, ___) => const CupitNewsListScreen(),  //NewsListScreen(),
+         pageBuilder: (_, __, ___) => const NewsListScreen(),   //remove this line to use cupit
+          // pageBuilder: (_, __, ___) => BlocProvider(       //add this block form line 36 to 39 to use cupit
+          //   create: (context) => NewsListCubit(),
+          //   child: const CupitNewsListScreen(),
+          // ),
           transitionsBuilder: (_, anim, __, child) =>
               FadeTransition(opacity: anim, child: child),
         ),

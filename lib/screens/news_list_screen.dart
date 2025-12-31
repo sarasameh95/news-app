@@ -38,7 +38,13 @@ class _NewsListScreenState extends State<NewsListScreen> {
         title: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Expanded(child: const Text('Egypt Top News')),
+            Expanded(child: Column(
+              children: [
+                const Text('Egypt Top News'),
+                                const Text('no cupit used here', style: TextStyle(fontSize: 12, color: Colors.grey),),
+
+              ],
+            )),
             SizedBox(width: 50),
             Expanded(
               child: TextField(
